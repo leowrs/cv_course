@@ -1,18 +1,28 @@
-# Camera Calibration Experiment
+# Computer Vision Course Experiments
 
-This workspace contains a complete solution for the camera calibration experiment in `26041616525535.pdf`.
+This repository stores computer vision course experiments in a structure that can grow beyond the first assignment.
 
-## Files
+## Layout
 
-- `camera_calibration/`: calibration logic and report/export helpers.
-- `tests/`: regression tests for calibration accuracy and deliverable generation.
-- `run_experiment.py`: generates JSON results, the Word report, the submission folder, and the zip package.
+- `src/cv_course/experiments/`: reusable experiment implementations.
+- `experiments/`: assignment PDFs, generated artifacts, and deliverables grouped by experiment.
+- `scripts/`: command-line entry points for running experiments.
+- `tests/`: regression tests grouped by experiment.
+
+## Experiment 01
+
+Camera calibration:
+
+- assignment: `experiments/exp01_camera_calibration/assignment.pdf`
+- code: `src/cv_course/experiments/exp01_camera_calibration/`
+- outputs: `experiments/exp01_camera_calibration/artifacts/`
+- submission package: `experiments/exp01_camera_calibration/deliverables/`
 
 ## Commands
 
 Use the bundled Python runtime or any Python environment with `numpy` and `python-docx` installed.
 
 ```powershell
-python run_experiment.py
+python scripts/run_experiment_01.py --group-name OPT
 python -m unittest discover -s tests -v
 ```

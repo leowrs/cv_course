@@ -10,7 +10,10 @@ from docx import Document
 from .calibration import CalibrationResult
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[4]
+EXPERIMENT_ROOT = REPO_ROOT / "experiments" / "exp01_camera_calibration"
+PACKAGE_ROOT = Path(__file__).resolve().parent
+TEST_ROOT = REPO_ROOT / "tests" / "exp01_camera_calibration"
 
 
 def _round_matrix(matrix, digits: int = 6) -> list[list[float]]:
@@ -160,11 +163,25 @@ def _copy_source_tree(target_root: Path) -> None:
     code_root = target_root / "code"
     code_root.mkdir(parents=True, exist_ok=True)
 
-    for source_name in ("camera_calibration", "tests", "run_experiment.py", "README.md"):
-        source_path = PROJECT_ROOT / source_name
+    copy_items = [
+        (REPO_ROOT / "pyproject.toml", code_root / "pyproject.toml"),
+        (PACKAGE_ROOT, code_root / "src" / "cv_course" / "experiments" / "exp01_camera_calibration"),
+        (REPO_ROOT / "src" / "cv_course" / "__init__.py", code_root / "src" / "cv_course" / "__init__.py"),
+        (
+            REPO_ROOT / "src" / "cv_course" / "experiments" / "__init__.py",
+            code_root / "src" / "cv_course" / "experiments" / "__init__.py",
+        ),
+        (REPO_ROOT / "tests" / "__init__.py", code_root / "tests" / "__init__.py"),
+        (TEST_ROOT, code_root / "tests" / "exp01_camera_calibration"),
+        (REPO_ROOT / "scripts" / "run_experiment_01.py", code_root / "scripts" / "run_experiment_01.py"),
+        (REPO_ROOT / "README.md", code_root / "README.md"),
+        (EXPERIMENT_ROOT / "README.md", code_root / "experiments" / "exp01_camera_calibration" / "README.md"),
+    ]
+
+    for source_path, destination in copy_items:
         if not source_path.exists():
             continue
-        destination = code_root / source_name
+        destination.parent.mkdir(parents=True, exist_ok=True)
         if source_path.is_dir():
             shutil.copytree(
                 source_path,
@@ -182,7 +199,7 @@ def _write_readme(target_root: Path) -> None:
         "1. 报告文件：实验报告_相机标定.docx\n"
         "2. 标定结果：标定结果.json\n"
         "3. 源代码：code 目录\n"
-        "4. 若需重新生成，请在仓库根目录运行 run_experiment.py。\n",
+        "4. 若需重新生成，请在仓库根目录运行 scripts/run_experiment_01.py。\n",
         encoding="utf-8",
     )
 

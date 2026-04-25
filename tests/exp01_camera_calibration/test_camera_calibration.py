@@ -1,11 +1,15 @@
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
 
-from camera_calibration import (
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from cv_course.experiments.exp01_camera_calibration import (
     build_submission_package,
     calibrate_camera,
     decompose_projection_matrix,

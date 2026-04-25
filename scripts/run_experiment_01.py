@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
-from camera_calibration import (
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from cv_course.experiments.exp01_camera_calibration import (
     build_submission_package,
     calibrate_camera,
     get_experiment_data,
@@ -12,19 +16,17 @@ from camera_calibration import (
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Run the camera calibration experiment."
-    )
+    parser = argparse.ArgumentParser(description="Run the camera calibration experiment.")
     parser.add_argument(
         "--group-name",
-        default="OPT(One person team)",
+        default="待填写组名",
         help="Group name used in the generated submission folder and report.",
     )
     parser.add_argument(
         "--member",
         action="append",
         dest="members",
-        help="Member info line, for example: 姓名：吴若松 学号：17S23111. Repeatable.",
+        help="Member info line, for example: 姓名：张三 学号：20250001. Repeatable.",
     )
     return parser.parse_args()
 
@@ -34,12 +36,11 @@ def main() -> None:
     world_points, image_points = get_experiment_data()
     result = calibrate_camera(world_points, image_points)
 
-    artifacts_root = Path("artifacts")
-    deliverables_root = Path("deliverables")
+    experiment_root = PROJECT_ROOT / "experiments" / "exp01_camera_calibration"
+    artifacts_root = experiment_root / "artifacts"
+    deliverables_root = experiment_root / "deliverables"
 
-    result_path = write_calibration_results(
-        result, artifacts_root / "calibration_results.json"
-    )
+    result_path = write_calibration_results(result, artifacts_root / "calibration_results.json")
     package_paths = build_submission_package(
         result,
         deliverables_root,
