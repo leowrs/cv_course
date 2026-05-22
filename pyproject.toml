@@ -9,6 +9,7 @@ description = "Computer vision course experiments."
 requires-python = ">=3.10"
 dependencies = [
   "numpy",
+  "Pillow",
   "python-docx",
 ]
 

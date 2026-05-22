@@ -18,11 +18,22 @@ Camera calibration:
 - outputs: `experiments/exp01_camera_calibration/artifacts/`
 - submission package: `experiments/exp01_camera_calibration/deliverables/`
 
+## Experiment 02
+
+SIFT robustness:
+
+- assignment: `experiments/exp02_sift/assignment.docx`
+- released materials: `experiments/exp02_sift/materials/`
+- code: `src/cv_course/experiments/exp02_sift/`
+- outputs: `experiments/exp02_sift/artifacts/`
+- submission package: `experiments/exp02_sift/deliverables/`
+
 ## Commands
 
-Use the bundled Python runtime or any Python environment with `numpy` and `python-docx` installed.
+Use the bundled Python runtime or any Python environment with `numpy`, `Pillow`, and `python-docx` installed.
 
 ```powershell
 python scripts/run_experiment_01.py --group-name OPT
+python scripts/run_experiment_02.py --group-name OPT
 python -m unittest discover -s tests -v
 ```
