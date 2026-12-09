@@ -1,6 +1,13 @@
 # Computer Vision Course Experiments
 
-This repository stores computer vision course experiments in a structure that can grow beyond the first assignment.
+Modular Python implementations and regression tests for core computer vision algorithms developed for the **Computer Vision Basis** course.
+
+## Implemented Experiments
+
+1. **Experiment 01 — Camera Calibration (`exp01_camera_calibration`)**
+   - Linear projection matrix estimation from 3D–2D correspondences, QR/RQ-based decomposition into intrinsic matrix $K$ and extrinsics $(R, t)$, reprojection error evaluation, and automated report/JSON export.
+2. **Experiment 02 — SIFT Feature Matching & Robustness (`exp02_sift`)**
+   - SIFT keypoint descriptor parsing and normalization, Lowe's ratio-test descriptor matching, and quantitative robustness evaluation across illumination, rotation, and scale perturbations.
 
 ## Layout
 
